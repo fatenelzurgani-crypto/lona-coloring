@@ -1,926 +1,324 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lona Coloring — Coloring Books & Printable Pages</title>
-  <style>
-    :root {
-      --bg: #fffaf8;
-      --card: #ffffff;
-      --text: #1f1b24;
-      --muted: #6c6475;
-      --accent: #f27aa1;
-      --accent-dark: #d95d86;
-      --border: #eee4e8;
-      --soft: #fde8ef;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 250, 248, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand { font-weight: 800; font-size: 1.15rem; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input, select, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      background: #fff;
-      color: var(--text);
-    }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.primary:hover { background: var(--accent-dark); }
-    main { max-width: 1040px; margin: 24px auto; padding: 0 18px 60px; }
-    .hero {
-      background: var(--soft);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 22px;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    .hero p { margin: 0; color: var(--muted); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .thumb {
-      height: 140px;
-      border-radius: 12px;
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
-    }
-    .price { font-weight: 800; font-size: 1.05rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .row { display: flex; gap: 8px; align-items: center; }
-
-    /* Basket Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      display: none;
-      justify-content: flex-end;
-      z-index: 50;
-    }
-    .drawer-backdrop.open { display: flex; }
-    .drawer {
-      width: min(420px, 100%);
-      height: 100%;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      gap: 14px;
-    }
-    .drawer-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
-    .cart-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .qty-btn { padding: 4px 10px; }
-    .checkout-box { border-top: 1px solid var(--border); padding-top: 14px; }
-    .subtotal { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 12px; }
-    .checkout-btn { width: 100%; padding: 14px; font-size: 1rem; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">Lona Coloring</div>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search books..." />
-      <select id="sortSelect">
-        <option value="featured">Featured</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-      </select>
-      <button id="openCartBtn" class="primary">Basket (<span id="cartCount">0</span>)</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <section class="hero-banner" aria-label="Featured Coloring Book">
-  <span class="hero-badge">INSTANT PRINTABLE PDF • AGES 3–8</span>
-  <h1>Big, Bold &amp; Cute Animals Coloring Book</h1>
-  <p class="hero-sub">
-    Hours of screen-free creativity for kids. Print at home or color on your iPad right after checkout.
-  </p>
-
-  <div class="hero-features">
-    <div class="hero-feature">
-      <strong>Thick, Kid-Friendly Lines</strong>
-      Easy to color with crayons, markers, or colored pencils.
-    </div>
-    <div class="hero-feature">
-      <strong>Instant Digital Delivery</strong>
-      High-resolution PDF delivered immediately after purchase.
-    </div>
-    <div class="hero-feature">
-      <strong>Print Unlimited Copies</strong>
-      Great for home, road trips, classrooms, or siblings.
-    </div>
-    <div class="hero-feature">
-      <strong>Works Everywhere</strong>
-      Formatted for US Letter / A4 printers and iPad apps.
-    </div>
-  </div>
-
-  <a href="#productsGrid" class="hero-cta">Get Instant Access — $9.99</a>
-</section>
-      <h1>Coloring Books &amp; Printable Pages</h1>
-      <p>Creative fun for kids and families. Add a book to your basket to continue to checkout.</p>
-    </section>
-
-    <section id="productsGrid" class="grid"></section>
-  </main>
-
-  <div id="cartBackdrop" class="drawer-backdrop" aria-hidden="true">
-    <aside class="drawer">
-      <div class="row" style="justify-content: space-between;">
-        <h2 style="margin: 0;">Your Basket</h2>
-        <button id="closeCartBtn">✕</button>
-      </div>
-      <div id="cartItems" class="drawer-items"></div>
-      <div class="checkout-box">
-        <div class="subtotal">
-          <span>Subtotal</span>
-          <span id="cartSubtotal">$0.00 USD</span>
-        </div>
-        <button id="checkoutBtn" class="primary checkout-btn">Proceed to Checkout</button>
-      </div>
-    </aside>
-  </div>
-
-  <script>
-    // Replace these URLs with your real product checkout links (e.g. digital store / POD listing)
-    const CHECKOUT_LINKS = {
-      "cute-animals": "https://YOUR-CHECKOUT-LINK-CUTE-ANIMALS",
-      "ocean-friends": "https://YOUR-CHECKOUT-LINK-OCEAN-FRIENDS",
-      "space-kids": "https://YOUR-CHECKOUT-LINK-SPACE-KIDS",
-      default: "https://YOUR-STOREFRONT-CHECKOUT-LINK"
-    };
-
-    const PRODUCTS = [
-      {
-        id: "cute-animals",
-        title: "Cute Animals Big Coloring Book",
-        price: 9.99,
-        emoji: "🐰",
-        desc: "Bold, easy-to-color animal illustrations for kids."
-      },
-      {
-        id: "ocean-friends",
-        title: "Ocean Friends Printable Pack",
-        price: 6.99,
-        emoji: "🐠",
-        desc: "Whales, dolphins, and coral pages ready to print."
-      },
-      {
-        id: "space-kids",
-        title: "Little Astronauts Coloring Book",
-        price: 8.99,
-        emoji: "🚀",
-        desc: "Rockets, planets, and stars for curious minds."
-      }
-    ];
-
-    let cart = JSON.parse(localStorage.getItem("lona_cart") || "[]");
-    let searchQuery = "";
-    let sortBy = "featured";
-
-    function saveCart() {
-      localStorage.setItem("lona_cart", JSON.stringify(cart));
-    }
-
-    function addToCart(id) {
-      const existing = cart.find((item) => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, qty: 1 });
-      saveCart();
-      updateCartUI();
-      openCart();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find((i) => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
-      saveCart();
-      updateCartUI();
-    }
-
-    function removeItem(id) {
-      cart = cart.filter((i) => i.id !== id);
-      saveCart();
-      updateCartUI();
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      let list = PRODUCTS.filter((p) =>
-        p.title.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-      if (sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
-      if (sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-
-      grid.innerHTML = list
-        .map(
-          (p) => `
-          <article class="card">
-            <div>
-              <div class="thumb">${p.emoji}</div>
-              <h3 style="margin: 12px 0 4px;">${p.title}</h3>
-              <div class="muted">${p.desc}</div>
-            </div>
-            <div class="row" style="justify-content: space-between;">
-              <span class="price">$${p.price.toFixed(2)} USD</span>
-              <button class="primary" onclick="addToCart('${p.id}')">Add to Basket</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-
-      const itemsContainer = document.getElementById("cartItems");
-      if (!cart.length) {
-        itemsContainer.innerHTML = `<p class="muted">Your basket is empty.</p>`;
-        document.getElementById("cartSubtotal").textContent = "$0.00 USD";
-        return;
-      }
-
-      let subtotal = 0;
-      itemsContainer.innerHTML = cart
-        .map((item) => {
-          const product = PRODUCTS.find((p) => p.id === item.id);
-          if (!product) return "";
-          subtotal += product.price * item.qty;
-          return `
-            <div class="cart-item">
-              <div>
-                <div style="font-weight: 700;">${product.title}</div>
-                <div class="muted">$${product.price.toFixed(2)} USD</div>
-              </div>
-              <div class="row">
-                <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-                <span>${item.qty}</span>
-                <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
-                <button class="qty-btn" onclick="removeItem('${item.id}')">Remove</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)} USD`;
-    }
-
-    function openCart() {
-      document.getElementById("cartBackdrop").classList.add("open");
-    }
-
-    function closeCart() {
-      document.getElementById("cartBackdrop").classList.remove("open");
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderProducts();
-    });
-
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      sortBy = e.target.value;
-      renderProducts();
-    });
-
-    document.getElementById("openCartBtn").addEventListener("click", openCart);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-    document.getElementById("cartBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "cartBackdrop") closeCart();
-    });
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      if (!cart.length) return;
-      const firstId = cart[0].id;
-      const targetUrl = CHECKOUT_LINKS[firstId] || CHECKOUT_LINKS.default;
-      if (!targetUrl || targetUrl.includes("YOUR-")) {
-        alert("Please replace CHECKOUT_LINKS inside index.html with your real product checkout link.");
-        return;
-      }
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    });
-
-    renderProducts();
-    updateCartUI();
-  </script>
-</body>
-</html>
-<script>
-‏const LONA_PAY = "https://YOUR-CHECKOUT-LINK";
-new MutationObserver(() => {
-  document.querySelectorAll("p,div,span,small").forEach(e => {
-    if (!e.children.length && /preview storefront|No real payment/i.test(e.textContent)) e.style.display = "none";
-  });
-  const b = [...document.querySelectorAll("button,a")].find(e => /proceed to checkout/i.test(e.textContent));
-  if (b && !b.dataset.go) {
-    b.dataset.go = 1;
-    b.onclick = e => { e.preventDefault(); e.stopPropagation(); location.href = LONA_PAY; };
-  }
-}).observe(document.body, { childList: true, subtree: true });
-</script> const checkoutBtn = document.querySelector('#checkout-btn, .checkout-btn');
-if (checkoutBtn) {
-  checkoutBtn.addEventListener('click', () => {
-   window.open('ضع_رابط_المنتج_أو_الدفع_هنا', '_blank', 'no<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lona Coloring — Coloring Books & Printable Pages</title>
-  <style>
-    :root {
-      --bg: #fffaf8;
-      --card: #ffffff;
-      --text: #1f1b24;
-      --muted: #6c6475;
-      --accent: #f27aa1;
-      --accent-dark: #d95d86;
-      --border: #eee4e8;
-      --soft: #fde8ef;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 250, 248, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand { font-weight: 800; font-size: 1.15rem; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input, select, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      background: #fff;
-      color: var(--text);
-    }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.primary:hover { background: var(--accent-dark); }
-    main { max-width: 1040px; margin: 24px auto; padding: 0 18px 60px; }
-    .hero {.hero-banner {
-  background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 50%, #f0fdfa 100%);
-  border: 1px solid #e0e7ff;
-  border-radius: 18px;
-  padding: 28px 24px;
-  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
-  text-align: center;
-  direction: ltr;
-}
-
-.hero-badge {
-  display: inline-block;
-  background: #6366f1;
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 5px 14px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-  letter-spacing: 0.3px;
-}
-
-.hero-banner h1 {
-  margin: 0 0 10px;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 800;
-  color: #1e1b4b;
-  line-height: 1.25;
-}
-
-.hero-sub {
-  max-width: 640px;
-  margin: 0 auto 20px;
-  color: #4b5563;
-  font-size: 1rem;
-}
-
-.hero-features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  max-width: 820px;
-  margin: 0 auto 22px;
-  text-align: left;
-}
-
-.hero-feature {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 0.9rem;
-  color: #374151;
-}
-
-.hero-feature strong {
-  display: block;
-  color: #111827;
-  margin-bottom: 3px;
-}
-
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #6366f1;
-  color: #fff;
-  border: 0;
-  border-radius: 999px;
-  padding: 13px 28px;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
-}
-
-.hero-cta:hover {
-  background: #4f46e5;
-}
-      background: var(--soft);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 22px;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    .hero p { margin: 0; color: var(--muted); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .thumb {
-      height: 140px;
-      border-radius: 12px;
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
-    }
-    .price { font-weight: 800; font-size: 1.05rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .row { display: flex; gap: 8px; align-items: center; }
-
-    /* Basket Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      display: none;
-      justify-content: flex-end;
-      z-index: 50;
-    }
-    .drawer-backdrop.open { display: flex; }
-    .drawer {
-      width: min(420px, 100%);
-      height: 100%;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      gap: 14px;
-    }
-    .drawer-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
-    .cart-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .qty-btn { padding: 4px 10px; }
-    .checkout-box { border-top: 1px solid var(--border); padding-top: 14px; }
-    .subtotal { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 12px; }
-    .checkout-btn { width: 100%; padding: 14px; font-size: 1rem; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">Lona Coloring</div>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search books..." />
-      <select id="sortSelect">
-        <option value="featured">Featured</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-      </select>
-      <button id="openCartBtn" class="primary">Basket (<span id="cartCount">0</span>)</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Coloring Books &amp; Printable Pages</h1>
-      <p>Creative fun for kids and families. Add a book to your basket to continue to checkout.</p>
-    </section>
-
-    <section id="productsGrid" class="grid"></section>
-  </main>
-
-  <div id="cartBackdrop" class="drawer-backdrop" aria-hidden="true">
-    <aside class="drawer">
-      <div class="row" style="justify-content: space-between;">
-        <h2 style="margin: 0;">Your Basket</h2>
-        <button id="closeCartBtn">✕</button>
-      </div>
-      <div id="cartItems" class="drawer-items"></div>
-      <div class="checkout-box">
-        <div class="subtotal">
-          <span>Subtotal</span>
-          <span id="cartSubtotal">$0.00 USD</span>
-        </div>
-        <button id="checkoutBtn" class="primary checkout-btn">Proceed to Checkout</button>
-      </div>
-    </aside>
-  </div>
-
-  <script>
-    // Replace these URLs with your real product checkout links (e.g. digital store / POD listing)
-    const CHECKOUT_LINKS = {
-      "cute-animals": "https://YOUR-CHECKOUT-LINK-CUTE-ANIMALS",
-      "ocean-friends": "https://YOUR-CHECKOUT-LINK-OCEAN-FRIENDS",
-      "space-kids": "https://YOUR-CHECKOUT-LINK-SPACE-KIDS",
-      default: "https://YOUR-STOREFRONT-CHECKOUT-LINK"
-    };
-
-    const PRODUCTS = [
-      {
-        id: "cute-animals",
-        title: "Cute Animals Big Coloring Book",
-        price: 9.99,
-        emoji: "🐰",
-        desc: "Bold, easy-to-color animal illustrations for kids."
-      },
-      {
-        id: "ocean-friends",
-        title: "Ocean Friends Printable Pack",
-        price: 6.99,
-        emoji: "🐠",
-        desc: "Whales, dolphins, and coral pages ready to print."
-      },
-      {
-        id: "space-kids",
-        title: "Little Astronauts Coloring Book",
-        price: 8.99,
-        emoji: "🚀",
-        desc: "Rockets, planets, and stars for curious minds."
-      }
-    ];
-
-    let cart = JSON.parse(localStorage.getItem("lona_cart") || "[]");
-    let searchQuery = "";
-    let sortBy = "featured";
-
-    function saveCart() {
-      localStorage.setItem("lona_cart", JSON.stringify(cart));
-    }
-
-    function addToCart(id) {
-      const existing = cart.find((item) => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, qty: 1 });
-      saveCart();
-      updateCartUI();
-      openCart();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find((i) => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
-      saveCart();
-      updateCartUI();
-    }
-
-    function removeItem(id) {
-      cart = cart.filter((i) => i.id !== id);
-      saveCart();
-      updateCartUI();
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      let list = PRODUCTS.filter((p) =>
-        p.title.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-      if (sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
-      if (sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-
-      grid.innerHTML = list
-        .map(
-          (p) => `
-          <article class="card">
-            <div>
-              <div class="thumb">${p.emoji}</div>
-              <h3 style="margin: 12px 0 4px;">${p.title}</h3>
-              <div class="muted">${p.desc}</div>
-            </div>
-            <div class="row" style="justify-content: space-between;">
-              <span class="price">$${p.price.toFixed(2)} USD</span>
-              <button class="primary" onclick="addToCart('${p.id}')">Add to Basket</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-
-      const itemsContainer = document.getElementById("cartItems");
-      if (!cart.length) {
-        itemsContainer.innerHTML = `<p class="muted">Your basket is empty.</p>`;
-        document.getElementById("cartSubtotal").textContent = "$0.00 USD";
-        return;
-      }
-
-      let subtotal = 0;
-      itemsContainer.innerHTML = cart
-        .map((item) => {
-          const product = PRODUCTS.find((p) => p.id === item.id);
-          if (!product) return "";
-          subtotal += product.price * item.qty;
-          return `
-            <div class="cart-item">
-              <div>
-                <div style="font-weight: 700;">${product.title}</div>
-                <div class="muted">$${product.price.toFixed(2)} USD</div>
-              </div>
-              <div class="row">
-                <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-                <span>${item.qty}</span>
-                <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
-                <button class="qty-btn" onclick="removeItem('${item.id}')">Remove</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)} USD`;
-    }
-
-    function openCart() {
-      document.getElementById("cartBackdrop").classList.add("open");
-    }
-
-    function closeCart() {
-      document.getElementById("cartBackdrop").classList.remove("open");
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderProducts();
-    });
-
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      sortBy = e.target.value;
-      renderProducts();
-    });
-
-    document.getElementById("openCartBtn").addEventListener("click", openCart);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-    document.getElementById("cartBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "cartBackdrop") closeCart();
-    });
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      if (!cart.length) return;
-      const firstId = cart[0].id;
-      const targetUrl = CHECKOUT_LINKS[firstId] || CHECKOUT_LINKS.default;
-      if (!targetUrl || targetUrl.includes("YOUR-")) {
-        alert("Please replace CHECKOUT_LINKS inside index.html with your real product checkout link.");
-        return;
-      }
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    });
-
-    renderProducts();
-    updateCartUI();
-  </script>
-</body>
-</html>
-<script>
-‏const LONA_PAY = "https://YOUR-CHECKOUT-LINK";
-new MutationObserver(() => {
-  document.querySelectorAll("p,div,span,small").forEach(e => {
-    if (!e.children.length && /preview storefront|No real payment/i.test(e.textContent)) e.style.display = "none";
-  });
-  const b = [...document.querySelectorAll("button,a")].find(e => /proceed to checkout/i.test(e.textContent));
-  if (b && !b.dataset.go) {
-    b.dataset.go = 1;
-    b.onclick = e => { e.preventDefault(); e.stopPropagation(); location.href = LONA_PAY; };
-  }
-}).observe(document.body, { childList: true, subtree: true });
-</script> const checkoutBtn = document.querySelector('#checkout-btn, .checkout-btn');
-if (checkoutBtn) {
-  checkoutBtn.addEventListener('click', () => {
-   window.open('ضع_رابط_المنتج_أو_الدفع_هنا', '_blank', 'noopener,noreferrer');
-<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجري الإلكتروني</title>
+  <title>Fact Zone Store</title>
   <style>
     :root {
-      --bg: #f7f7f9;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
-      --accent: #111827;
-      --border: #e4e4e7;
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --success: #15803d;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 20px;
-      background: var(--card);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .cart-toggle {
-      background: var(--accent);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
       color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 8px 16px;
-      cursor: pointer;
+      display: grid;
+      place-items: center;
       font-size: 0.95rem;
     }
 
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     main {
-      max-width: 1040px;
+      max-width: 1140px;
       margin: 24px auto;
-      padding: 0 16px 48px;
+      padding: 0 18px 64px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 50%, #f0fdfa 100%);
+      border: 1px solid #e0e7ff;
+      border-radius: 18px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      direction: ltr;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #6366f1;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #1e1b4b;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      color: #4b5563;
+      font-size: 1rem;
+      direction: rtl;
+    }
+
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto 22px;
+      text-align: left;
+    }
+
+    .hero-feature {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .hero-feature strong {
+      display: block;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #6366f1;
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
+    }
+
+    .hero-cta:hover { background: #4f46e5; }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface-soft);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .thumb {
+      height: 132px;
+      display: grid;
+      place-items: center;
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #eef2ff, #f0fdfa);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-body {
       padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
     }
 
     .price {
-      font-weight: 700;
-      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
     }
 
     .btn {
       width: 100%;
-      background: var(--accent);
-      color: #fff;
       border: 0;
       border-radius: 10px;
-      padding: 10px 12px;
-      cursor: pointer;
+      padding: 11px 14px;
       font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
     }
 
-    .cart-panel {
-      margin-top: 28px;
-      background: var(--card);
+    .btn:hover { background: var(--primary-hover); }
+
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
     }
 
     .cart-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      gap: 12px;
       align-items: center;
-      gap: 10px;
-      padding: 10px 0;
+      justify-content: space-between;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -931,8 +329,6 @@ if (checkoutBtn) {
     }
 
     .qty-btn,
-    .quantity-btn,
-    button[aria-label*="quantity"],
     button[aria-label*="Increase"],
     button[aria-label*="Decrease"] {
       display: inline-flex;
@@ -944,221 +340,539 @@ if (checkoutBtn) {
       line-height: 1;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    .summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
       font-weight: 700;
-      font-size: 1.05rem;
+      cursor: pointer;
     }
 
-    .checkout-box {
-      margin-top: 16px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .checkout-box.open {
+    .promo-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
     }
 
-    .checkout-box input {
+    .promo-row input {
+      flex: 1 1 180px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 0.95rem;
     }
 
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.95rem;
-      color: #15803d;
-      min-height: 1.2em;
+    .summary-lines {
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.96rem;
     }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-line.total {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .checkout-form {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: none;
+      gap: 12px;
+    }
+
+    .checkout-form.open { display: grid; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--surface);
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .status.show { display: block; }
+    .status.ok { background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
+    .status.err { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+
+    .orders-list { display: grid; gap: 12px; }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .empty { color: var(--muted); padding: 12px 0; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">متجري الإلكتروني</div>
-    <button type="button" class="cart-toggle" id="jumpToCartBtn">
-      السلة (<span id="cartCount">0</span>)
-    </button>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">FZ</span>
+        <span>Fact Zone Store</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="jumpOrdersBtn">الطلبات (<span id="ordersCount">0</span>)</button>
+        <button type="button" class="pill-btn primary" id="jumpCartBtn">السلة (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section class="grid" id="productsGrid" aria-label="المنتجات"></section>
+    <section class="hero-banner" aria-label="Featured Coloring Book">
+      <span class="hero-badge">INSTANT PRINTABLE PDF • AGES 3–8</span>
+      <h1>Big, Bold & Cute Animals Coloring Book</h1>
+      <p class="hero-sub">
+        Hours of screen-free creativity for kids. Print at home or color on your iPad right after checkout.
+      </p>
 
-    <section class="cart-panel" id="cartSection" aria-label="سلة المشتريات">
+      <div class="hero-features">
+        <div class="hero-feature">
+          <strong>Thick, Kid-Friendly Lines</strong>
+          Easy to color with crayons, markers, or colored pencils.
+        </div>
+        <div class="hero-feature">
+          <strong>Instant Digital Delivery</strong>
+          High-resolution PDF delivered immediately after purchase.
+        </div>
+        <div class="hero-feature">
+          <strong>Print Unlimited Copies</strong>
+          Great for home, road trips, classrooms, or siblings.
+        </div>
+        <div class="hero-feature">
+          <strong>Works Everywhere</strong>
+          Formatted for US Letter / A4 printers and iPad apps.
+        </div>
+      </div>
+
+      <a href="#productsGrid" class="hero-cta">Get Instant Access — $9.99</a>
+    </section>
+
+    <section class="toolbar" aria-label="البحث والتصفية">
+      <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن منتج..." />
+      <div class="categories" id="categoriesBar"></div>
+    </section>
+
+    <section class="grid" id="productsGrid" aria-label="قائمة المنتجات"></section>
+
+    <section class="panel" id="cartSection" aria-label="سلة المشتريات">
       <h2>سلة المشتريات</h2>
-      <div id="cartItems">السلة فارغة حالياً.</div>
+      <div id="cartItems"></div>
 
-      <div class="summary">
-        <span>الإجمالي</span>
-        <span id="cartTotal">$0.00</span>
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="كود الخصم (SAVE10)" />
+        <button type="button" class="pill-btn" id="applyPromoBtn">تطبيق الخصم</button>
+        <button type="button" class="pill-btn" id="clearCartBtn">تفريغ السلة</button>
       </div>
 
-      <div style="margin-top: 14px;">
-        <button type="button" class="btn" id="checkoutBtn">إتمام الشراء (Checkout)</button>
+      <div class="summary-lines">
+        <div class="summary-line"><span>المجموع الفرعي</span><span id="subtotalEl">$0.00</span></div>
+        <div class="summary-line"><span>الخصم</span><span id="discountEl">-$0.00</span></div>
+        <div class="summary-line"><span>الشحن</span><span id="shippingEl">$0.00</span></div>
+        <div class="summary-line total"><span>الإجمالي النهائي</span><span id="totalEl">$0.00</span></div>
       </div>
 
-      <form class="checkout-box" id="checkoutForm">
-        <input type="text" id="customerName" placeholder="الاسم الكامل" required />
-        <input type="tel" id="customerPhone" placeholder="رقم الهاتف" required />
-        <input type="text" id="customerAddress" placeholder="العنوان / المدينة" required />
-        <button type="submit" class="btn">تأكيد الطلب</button>
+      <div style="margin-top: 16px;">
+        <button type="button" class="btn" id="openCheckoutBtn">إتمام الشراء (Checkout)</button>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <div class="form-grid">
+          <input type="text" id="customerName" placeholder="الاسم الكامل" required />
+          <input type="tel" id="customerPhone" placeholder="رقم الهاتف" required />
+          <input type="email" id="customerEmail" placeholder="البريد الإلكتروني" required />
+          <select id="paymentMethod" required>
+            <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+            <option value="بطاقة بنكية">بطاقة بنكية</option>
+            <option value="تحويل مصرفي">تحويل مصرفي</option>
+          </select>
+        </div>
+        <input type="text" id="customerAddress" placeholder="العنوان التفصيلي والمدينة" required />
+        <textarea id="orderNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+        <button type="submit" class="btn">تأكيد الطلب وإصدار الفاتورة</button>
       </form>
 
-      <div class="status-msg" id="statusMsg" role="status"></div>
+      <div class="status" id="statusBox" role="status"></div>
+    </section>
+
+    <section class="panel" id="ordersSection" aria-label="سجل الطلبات">
+      <h2>سجل الطلبات</h2>
+      <div class="orders-list" id="ordersList"></div>
     </section>
   </main>
 
   <script>
+    const STORE_CONFIG = {
+      currency: "$",
+      shippingFee: 5.0,
+      freeShippingThreshold: 60.0,
+      promoCode: "SAVE10",
+      promoDiscountRate: 0.10
+    };
+
     const PRODUCTS = [
-      { id: 1, name: "منتج رقم 1", price: 25.0 },
-      { id: 2, name: "منتج رقم 2", price: 40.0 },
-      { id: 3, name: "منتج رقم 3", price: 18.5 }
+      { id: 1, name: "كتاب تلوين الحيوانات الكبير", category: "كتب رقمية", price: 9.99, emoji: "🎨", desc: "نسخة PDF جاهزة للطباعة للأطفال (3-8 سنوات)." },
+      { id: 2, name: "سيروم فيتامين سي", category: "عناية", price: 24.0, emoji: "✨", desc: "إشراقة وترطيب يومي للبشرة." },
+      { id: 3, name: "قناع LED للوجه", category: "أجهزة", price: 69.0, emoji: "💡", desc: "جلسات عناية ضوئية منزلية." },
+      { id: 4, name: "ميزان مطبخ رقمي", category: "منزل", price: 18.5, emoji: "⚖️", desc: "قياس دقيق بالغرام للوصفات." },
+      { id: 5, name: "مرطب حاجز البشرة", category: "عناية", price: 28.5, emoji: "💧", desc: "تهدئة ودعم لراحة البشرة." },
+      { id: 6, name: "جهاز تنظيف مسام", category: "أجهزة", price: 35.0, emoji: "🫧", desc: "تصميم مدمج وسهل الشحن." }
     ];
 
-    const CHECKOUT_URL = ""; // ضع رابط بوابة الدفع هنا إذا أردت التحويل الخارجي
+    const STORAGE_KEYS = {
+      cart: "fz_store_cart_v3",
+      orders: "fz_store_orders_v3",
+      promo: "fz_store_promo_v3"
+    };
 
-    const cart = new Map();
+    let state = {
+      category: "الكل",
+      search: "",
+      cart: loadJson(STORAGE_KEYS.cart, {}),
+      orders: loadJson(STORAGE_KEYS.orders, []),
+      promo: loadJson(STORAGE_KEYS.promo, "")
+    };
 
     const productsGrid = document.getElementById("productsGrid");
+    const categoriesBar = document.getElementById("categoriesBar");
+    const searchInput = document.getElementById("searchInput");
     const cartItemsEl = document.getElementById("cartItems");
     const cartCountEl = document.getElementById("cartCount");
-    const cartTotalEl = document.getElementById("cartTotal");
-    const checkoutBtn = document.getElementById("checkoutBtn");
+    const ordersCountEl = document.getElementById("ordersCount");
+    const subtotalEl = document.getElementById("subtotalEl");
+    const discountEl = document.getElementById("discountEl");
+    const shippingEl = document.getElementById("shippingEl");
+    const totalEl = document.getElementById("totalEl");
+    const promoInput = document.getElementById("promoInput");
+    const statusBox = document.getElementById("statusBox");
     const checkoutForm = document.getElementById("checkoutForm");
-    const statusMsg = document.getElementById("statusMsg");
-    const jumpToCartBtn = document.getElementById("jumpToCartBtn");
+    const ordersListEl = document.getElementById("ordersList");
 
-    function formatMoney(amount) {
-      return `$${amount.toFixed(2)}`;
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+      localStorage.setItem(STORAGE_KEYS.promo, JSON.stringify(state.promo));
+    }
+
+    function money(val) {
+      return `${STORE_CONFIG.currency}${Number(val || 0).toFixed(2)}`;
+    }
+
+    function showStatus(msg, type = "ok") {
+      statusBox.textContent = msg;
+      statusBox.className = `status show ${type}`;
+    }
+
+    function clearStatus() {
+      statusBox.textContent = "";
+      statusBox.className = "status";
+    }
+
+    function renderCategories() {
+      const cats = ["الكل", ...new Set(PRODUCTS.map((p) => p.category))];
+      categoriesBar.innerHTML = cats
+        .map((cat) => `<button type="button" class="cat-btn ${state.category === cat ? "active" : ""}" data-category="${cat}">${cat}</button>`)
+        .join("");
     }
 
     function renderProducts() {
-      productsGrid.innerHTML = "";
-      for (const product of PRODUCTS) {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <h3>${product.name}</h3>
-            <div class="price">${formatMoney(product.price)}</div>
-          </div>
-          <button type="button" class="btn" data-add-id="${product.id}">إضافة إلى السلة</button>
-        `;
-        productsGrid.appendChild(card);
+      const term = state.search.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = state.category === "الكل" || p.category === state.category;
+        const matchSearch = !term || p.name.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        productsGrid.innerHTML = `<div class="panel empty">لا توجد منتجات مطابقة.</div>`;
+        return;
       }
+
+      productsGrid.innerHTML = filtered
+        .map((p) => `
+          <article class="card">
+            <div class="thumb" aria-hidden="true">${p.emoji}</div>
+            <div class="card-body">
+              <div class="meta">${p.category}</div>
+              <h3>${p.name}</h3>
+              <p class="desc">${p.desc}</p>
+              <div class="price">${money(p.price)}</div>
+              <button type="button" class="btn" data-add="${p.id}">إضافة إلى السلة</button>
+            </div>
+          </article>
+        `)
+        .join("");
+    }
+
+    function computeTotals() {
+      let count = 0;
+      let subtotal = 0;
+
+      for (const [idStr, qty] of Object.entries(state.cart)) {
+        const p = PRODUCTS.find((item) => item.id === Number(idStr));
+        if (!p || qty <= 0) continue;
+        count += qty;
+        subtotal += p.price * qty;
+      }
+
+      const discount = state.promo === STORE_CONFIG.promoCode ? subtotal * STORE_CONFIG.promoDiscountRate : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = subtotal === 0 || afterDiscount >= STORE_CONFIG.freeShippingThreshold ? 0 : STORE_CONFIG.shippingFee;
+      const total = afterDiscount + shipping;
+
+      return { count, subtotal, discount, shipping, total };
     }
 
     function renderCart() {
-      let totalQty = 0;
-      let subtotal = 0;
+      const entries = Object.entries(state.cart).filter(([, qty]) => qty > 0);
+      const totals = computeTotals();
 
-      if (cart.size === 0) {
-        cartItemsEl.textContent = "السلة فارغة حالياً.";
-        cartCountEl.textContent = "0";
-        cartTotalEl.textContent = formatMoney(0);
+      cartCountEl.textContent = String(totals.count);
+      subtotalEl.textContent = money(totals.subtotal);
+      discountEl.textContent = `-${money(totals.discount)}`;
+      shippingEl.textContent = money(totals.shipping);
+      totalEl.textContent = money(totals.total);
+      promoInput.value = state.promo;
+
+      if (!entries.length) {
+        cartItemsEl.innerHTML = `<div class="empty">السلة فارغة حالياً.</div>`;
         return;
       }
 
-      cartItemsEl.innerHTML = "";
-      for (const [id, qty] of cart.entries()) {
-        const product = PRODUCTS.find((p) => p.id === id);
-        if (!product) continue;
-
-        totalQty += qty;
-        subtotal += product.price * qty;
-
-        const row = document.createElement("div");
-        row.className = "cart-row";
-        row.innerHTML = `
-          <div>
-            <strong>${product.name}</strong>
-            <div>${formatMoney(product.price)} للقطعة</div>
-          </div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn" aria-label="Decrease quantity" data-dec-id="${id}">-</button>
-            <span aria-label="quantity">${qty}</span>
-            <button type="button" class="qty-btn" aria-label="Increase quantity" data-inc-id="${id}">+</button>
-          </div>
-        `;
-        cartItemsEl.appendChild(row);
-      }
-
-      cartCountEl.textContent = String(totalQty);
-      cartTotalEl.textContent = formatMoney(subtotal);
+      cartItemsEl.innerHTML = entries
+        .map(([idStr, qty]) => {
+          const p = PRODUCTS.find((item) => item.id === Number(idStr));
+          if (!p) return "";
+          return `
+            <div class="cart-row">
+              <div>
+                <strong>${p.emoji} ${p.name}</strong>
+                <div class="meta">${money(p.price)} للقطعة — الإجمالي: ${money(p.price * qty)}</div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" aria-label="Decrease quantity" data-dec="${p.id}">-</button>
+                <span aria-label="quantity">${qty}</span>
+                <button type="button" class="qty-btn" aria-label="Increase quantity" data-inc="${p.id}">+</button>
+                <button type="button" class="pill-btn danger" style="color:var(--danger); background:#fee2e2;" data-remove="${p.id}">حذف</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
-    productsGrid.addEventListener("click", (event) => {
-      const btn = event.target.closest("[data-add-id]");
+    function renderOrders() {
+      ordersCountEl.textContent = String(state.orders.length);
+      if (!state.orders.length) {
+        ordersListEl.innerHTML = `<div class="empty">لا توجد طلبات بعد.</div>`;
+        return;
+      }
+
+      ordersListEl.innerHTML = state.orders
+        .map((order) => `
+          <div class="order-card">
+            <div>
+              <strong>طلب #${order.id}</strong> — ${order.customer.name} (${order.paymentMethod})
+              <div class="meta">${order.date} • ${order.itemsCount} قطعة • الإجمالي: ${money(order.total)}</div>
+            </div>
+            <button type="button" class="pill-btn" data-copy-order="${order.id}">نسخ الفاتورة</button>
+          </div>
+        `)
+        .join("");
+    }
+
+    categoriesBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
       if (!btn) return;
-      const id = Number(btn.dataset.addId);
-      cart.set(id, (cart.get(id) || 0) + 1);
-      statusMsg.textContent = "";
+      state.category = btn.dataset.category;
+      renderCategories();
+      renderProducts();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    productsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const id = String(btn.dataset.add);
+      state.cart[id] = (state.cart[id] || 0) + 1;
+      saveState();
+      renderCart();
+      clearStatus();
+    });
+
+    cartItemsEl.addEventListener("click", (e) => {
+      const inc = e.target.closest("[data-inc]");
+      const dec = e.target.closest("[data-dec]");
+      const rem = e.target.closest("[data-remove]");
+
+      if (inc) {
+        const id = String(inc.dataset.inc);
+        state.cart[id] = (state.cart[id] || 0) + 1;
+      } else if (dec) {
+        const id = String(dec.dataset.dec);
+        const next = (state.cart[id] || 0) - 1;
+        if (next <= 0) delete state.cart[id];
+        else state.cart[id] = next;
+      } else if (rem) {
+        delete state.cart[String(rem.dataset.remove)];
+      } else {
+        return;
+      }
+
+      saveState();
       renderCart();
     });
 
-    cartItemsEl.addEventListener("click", (event) => {
-      const incBtn = event.target.closest("[data-inc-id]");
-      const decBtn = event.target.closest("[data-dec-id]");
-
-      if (incBtn) {
-        const id = Number(incBtn.dataset.incId);
-        cart.set(id, (cart.get(id) || 0) + 1);
+    document.getElementById("applyPromoBtn").addEventListener("click", () => {
+      const code = promoInput.value.trim().toUpperCase();
+      if (!code) {
+        state.promo = "";
+        saveState();
         renderCart();
-      } else if (decBtn) {
-        const id = Number(decBtn.dataset.decId);
-        const nextQty = (cart.get(id) || 0) - 1;
-        if (nextQty <= 0) {
-          cart.delete(id);
-        } else {
-          cart.set(id, nextQty);
+        showStatus("تمت إزالة كود الخصم.", "ok");
+        return;
+      }
+      if (code === STORE_CONFIG.promoCode) {
+        state.promo = code;
+        saveState();
+        renderCart();
+        showStatus("تم تطبيق الخصم بنجاح.", "ok");
+      } else {
+        showStatus("كود الخصم غير صالح.", "err");
+      }
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.cart = {};
+      state.promo = "";
+      saveState();
+      renderCart();
+      showStatus("تم تفريغ السلة.", "ok");
+    });
+
+    document.getElementById("openCheckoutBtn").addEventListener("click", () => {
+      if (!Object.keys(state.cart).length) {
+        showStatus("أضف منتجاً واحداً على الأقل قبل إتمام الشراء.", "err");
+        return;
+      }
+      clearStatus();
+      checkoutForm.classList.remove("open");
+    });
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const totals = computeTotals();
+      if (!totals.count) {
+        showStatus("السلة فارغة.", "err");
+        return;
+      }
+
+      const order = {
+        id: Date.now().toString().slice(-6),
+        date: new Date().toLocaleString("ar-LY"),
+        itemsCount: totals.count,
+        total: totals.total,
+        paymentMethod: document.getElementById("paymentMethod").value,
+        customer: {
+          name: document.getElementById("customerName").value.trim(),
+          phone: document.getElementById("customerPhone").value.trim(),
+          email: document.getElementById("customerEmail").value.trim(),
+          address: document.getElementById("customerAddress").value.trim(),
+          notes: document.getElementById("orderNotes").value.trim()
         }
-        renderCart();
-      }
-    });
+      };
 
-    jumpToCartBtn.addEventListener("click", () => {
-      document.getElementById("cartSection").scrollIntoView({ behavior: "smooth" });
-    });
+      state.orders.unshift(order);
+      state.cart = {};
+      state.promo = "";
+      saveState();
 
-    checkoutBtn.addEventListener("click", () => {
-      if (cart.size === 0) {
-        statusMsg.textContent = "أضف منتجاً واحداً على الأقل قبل إتمام الشراء.";
-        return;
-      }
-      if (CHECKOUT_URL) {
-        window.open(CHECKOUT_URL, "_blank", "noopener,noreferrer");
-        return;
-      }
-      checkoutForm.classList.toggle("open");
-    });
-
-    checkoutForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("customerName").value.trim();
-      cart.clear();
       checkoutForm.reset();
       checkoutForm.classList.remove("open");
       renderCart();
-      statusMsg.textContent = `تم استلام طلبك بنجاح يا ${name}.`;
+      renderOrders();
+      showStatus(`تم تأكيد الطلب #${order.id} بنجاح.`, "ok");
     });
 
+    ordersListEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy-order]");
+      if (!btn) return;
+      const order = state.orders.find((o) => o.id === btn.dataset.copyOrder);
+      if (!order) return;
+
+      const text = [
+        `فاتورة #${order.id}`,
+        `الاسم: ${order.customer.name}`,
+        `الهاتف: ${order.customer.phone}`,
+        `العنوان: ${order.customer.address}`,
+        `الدفع: ${order.paymentMethod}`,
+        `الإجمالي: ${money(order.total)}`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus(`تم نسخ الفاتورة #${order.id}.`, "ok");
+      } catch {
+        showStatus("تعذر النسخ التلقائي.", "err");
+      }
+    });
+
+    document.getElementById("jumpCartBtn").addEventListener("click", () => {
+      document.getElementById("cartSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("jumpOrdersBtn").addEventListener("click", () => {
+      document.getElementById("ordersSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    renderCategories();
     renderProducts();
     renderCart();
+    renderOrders();
   </script>
 </body>
 </html>
-   
