@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lona Coloring — Little Hands, Big Imagination.</title>
+  <meta name="description" content="Premium children's coloring books and printable PDF coloring pages for ages 4–8. Cute animal illustrations designed for little hands and big imaginations. Loved worldwide." />
+  <meta property="og:title" content="Lona Coloring — Make Every Day Colorful!" />
+  <meta property="og:description" content="Screen-free creative fun for kids ages 4–8. Shop physical coloring books and instant printable PDF pages." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Fredoka (headings) & Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFBF5',
+            pastelPink: '#FFD6E0',
+            pastelLavender: '#E2D4F0',
+            pastelMint: '#C9F0E1',
+            pastelYellow: '#FFF2B2',
+            plum: '#4A3B4C',
+            plumLight: '#6F5B72',
+            coral: '#FF758F',
+            coralDark: '#E85A76',
+            indigoPop: '#6C5CE7',
+            mintPop: '#2BB696',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(74, 59, 76, 0.10)',
+            card: '0 12px 32px -12px rgba(74, 59, 76, 0.12)',
+            pop: '0 16px 36px -10px rgba(255, 117, 143, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #4A3B4C;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Subtle floating animation for hero books */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0deg)); }
+      50% { transform: translateY(-8px) rotate(var(--tw-rotate, 0deg)); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 6s ease-in-out infinite 1s;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFBF5; }
+    ::-webkit-scrollbar-thumb { background: #E2D4F0; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF758F; }
+
+    /* Book spine 3D effect */
+    .book-mockup {
+      position: relative;
+      box-shadow: -6px 10px 22px rgba(74, 59, 76, 0.16), inset 4px 0 6px rgba(255, 255, 255, 0.45);
+      border-left: 6px solid rgba(74, 59, 76, 0.12);
+    }
+
+    /* Toast slide-in */
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-anim { animation: toastIn 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-pastelPink selection:text-plum">
+
+  <!-- Hidden reusable SVG cute animal illustrations (for crisp covers, cards & free printables) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <!-- Bunny -->
+    <symbol id="svg-bunny" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Ears -->
+        <path d="M74 82 C60 32, 74 14, 86 24 C96 32, 92 64, 90 78" fill="var(--ear-fill, #FFF)"/>
+        <path d="M126 82 C140 32, 126 14, 114 24 C104 32, 108 64, 110 78" fill="var(--ear-fill, #FFF)"/>
+        <path d="M79 68 C72 42, 78 32, 83 36 C87 40, 85 56, 84 68" fill="var(--inner-fill, #FFD6E0)" stroke-width="3"/>
+        <path d="M121 68 C128 42, 122 32, 117 36 C113 40, 115 56, 116 68" fill="var(--inner-fill, #FFD6E0)" stroke-width="3"/>
+        <!-- Body -->
+        <ellipse cx="100" cy="150" rx="34" ry="30" fill="var(--body-fill, #FFF)"/>
+        <!-- Head -->
+        <ellipse cx="100" cy="104" rx="44" ry="36" fill="var(--body-fill, #FFF)"/>
+        <!-- Eyes -->
+        <circle cx="84" cy="100" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="116" cy="100" r="4.5" fill="currentColor" stroke="none"/>
+        <!-- Cheeks -->
+        <ellipse cx="72" cy="112" rx="7" ry="4" fill="var(--inner-fill, #FFD6E0)" stroke="none"/>
+        <ellipse cx="128" cy="112" rx="7" ry="4" fill="var(--inner-fill, #FFD6E0)" stroke="none"/>
+        <!-- Nose & Smile -->
+        <path d="M95 108 L105 108 L100 114 Z" fill="var(--inner-fill, #FF758F)" stroke-width="2.5"/>
+        <path d="M100 114 C98 121, 88 121, 88 115"/>
+        <path d="M100 114 C102 121, 112 121, 112 115"/>
+        <!-- Paws -->
+        <ellipse cx="82" cy="172" rx="12" ry="8" fill="var(--body-fill, #FFF)"/>
+        <ellipse cx="118" cy="172" rx="12" ry="8" fill="var(--body-fill, #FFF)"/>
+        <!-- Carrot/Flower -->
+        <circle cx="145" cy="152" r="9" fill="var(--accent-fill, #FFF2B2)" stroke-width="3"/>
+        <path d="M145 161 L145 178" stroke-width="3.5"/>
+      </g>
+    </symbol>
+
+    <!-- Fox -->
+    <symbol id="svg-fox" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tail -->
+        <path d="M126 158 C166 158, 178 126, 160 110 C150 120, 146 136, 122 142" fill="var(--accent-fill, #FFB085)"/>
+        <!-- Body -->
+        <path d="M68 176 C68 138, 132 138, 132 176 Z" fill="var(--accent-fill, #FFB085)"/>
+        <!-- Ears -->
+        <path d="M64 84 L54 32 L92 66 Z" fill="var(--accent-fill, #FFB085)"/>
+        <path d="M136 84 L146 32 L108 66 Z" fill="var(--accent-fill, #FFB085)"/>
+        <!-- Head -->
+        <path d="M52 104 C52 72, 148 72, 148 104 C148 128, 118 144, 100 144 C82 144, 52 128, 52 104 Z" fill="var(--accent-fill, #FFB085)"/>
+        <!-- White cheeks -->
+        <path d="M56 112 C76 110, 92 124, 100 142 C80 140, 62 128, 56 112 Z" fill="#FFF"/>
+        <path d="M144 112 C124 110, 108 124, 100 142 C120 140, 138 128, 144 112 Z" fill="#FFF"/>
+        <!-- Eyes -->
+        <path d="M74 102 C77 95, 86 95, 89 102"/>
+        <path d="M111 102 C114 95, 123 95, 126 102"/>
+        <!-- Nose -->
+        <circle cx="100" cy="126" r="5" fill="currentColor" stroke="none"/>
+        <!-- Stars -->
+        <path d="M36 60 L39 67 L46 67 L40 71 L42 78 L36 74 L30 78 L32 71 L26 67 L33 67 Z" fill="var(--inner-fill, #FFF2B2)" stroke-width="2.5"/>
+      </g>
+    </symbol>
+
+    <!-- Owl -->
+    <symbol id="svg-owl" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Branch -->
+        <path d="M26 168 L174 162" stroke-width="6"/>
+        <path d="M150 163 C158 148, 174 148, 174 156 C168 162, 158 164, 150 163 Z" fill="var(--inner-fill, #C9F0E1)" stroke-width="3.5"/>
+        <!-- Ears tufts -->
+        <path d="M62 72 L54 44 L82 60" fill="var(--accent-fill, #E2D4F0)"/>
+        <path d="M138 72 L146 44 L118 60" fill="var(--accent-fill, #E2D4F0)"/>
+        <!-- Body -->
+        <ellipse cx="100" cy="112" rx="46" ry="52" fill="var(--accent-fill, #E2D4F0)"/>
+        <!-- Belly -->
+        <ellipse cx="100" cy="128" rx="30" ry="30" fill="#FFF"/>
+        <!-- Wings -->
+        <path d="M56 104 C40 118, 44 142, 62 140" fill="var(--accent-fill, #C9F0E1)"/>
+        <path d="M144 104 C160 118, 156 142, 138 140" fill="var(--accent-fill, #C9F0E1)"/>
+        <!-- Big Eyes -->
+        <circle cx="80" cy="90" r="18" fill="#FFF"/>
+        <circle cx="120" cy="90" r="18" fill="#FFF"/>
+        <path d="M71 92 C75 98, 85 98, 89 92"/>
+        <path d="M111 92 C115 98, 125 98, 129 92"/>
+        <!-- Beak -->
+        <path d="M94 102 L106 102 L100 112 Z" fill="var(--inner-fill, #FFF2B2)" stroke-width="3"/>
+        <!-- Feet -->
+        <path d="M84 164 L84 170 M90 164 L90 170"/>
+        <path d="M110 164 L110 170 M116 164 L116 170"/>
+        <!-- Little moon -->
+        <path d="M162 42 C152 46, 150 60, 162 66 C148 68, 140 52, 152 40 Z" fill="var(--inner-fill, #FFF2B2)" stroke-width="3"/>
+      </g>
+    </symbol>
+
+    <!-- Bear -->
+    <symbol id="svg-bear" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="64" cy="64" r="18" fill="var(--accent-fill, #FFE0B5)"/>
+        <circle cx="136" cy="64" r="18" fill="var(--accent-fill, #FFE0B5)"/>
+        <circle cx="64" cy="64" r="8" fill="var(--inner-fill, #FFD6E0)" stroke-width="2.5"/>
+        <circle cx="136" cy="64" r="8" fill="var(--inner-fill, #FFD6E0)" stroke-width="2.5"/>
+        <ellipse cx="100" cy="148" rx="40" ry="34" fill="var(--accent-fill, #FFE0B5)"/>
+        <ellipse cx="100" cy="102" rx="46" ry="40" fill="var(--accent-fill, #FFE0B5)"/>
+        <ellipse cx="100" cy="114" rx="18" ry="13" fill="#FFF"/>
+        <circle cx="80" cy="96" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="120" cy="96" r="4.5" fill="currentColor" stroke="none"/>
+        <ellipse cx="100" cy="110" rx="6" ry="4" fill="currentColor" stroke="none"/>
+        <path d="M92 119 C96 124, 104 124, 108 119"/>
+      </g>
+    </symbol>
+
+    <!-- Panda -->
+    <symbol id="svg-panda" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="62" cy="62" r="16" fill="currentColor"/>
+        <circle cx="138" cy="62" r="16" fill="currentColor"/>
+        <ellipse cx="100" cy="150" rx="38" ry="32" fill="#FFF"/>
+        <ellipse cx="100" cy="104" rx="46" ry="40" fill="#FFF"/>
+        <ellipse cx="78" cy="102" rx="12" ry="10" transform="rotate(-12 78 102)" fill="currentColor"/>
+        <ellipse cx="122" cy="102" rx="12" ry="10" transform="rotate(12 122 102)" fill="currentColor"/>
+        <circle cx="79" cy="100" r="3.5" fill="#FFF" stroke="none"/>
+        <circle cx="121" cy="100" r="3.5" fill="#FFF" stroke="none"/>
+        <ellipse cx="100" cy="116" rx="6" ry="4" fill="currentColor" stroke="none"/>
+        <path d="M94 124 C98 128, 102 128, 106 124"/>
+      </g>
+    </symbol>
+
+    <!-- Dino -->
+    <symbol id="svg-dino" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Spikes -->
+        <path d="M90 52 L82 40 L98 44 Z" fill="var(--inner-fill, #FFF2B2)" stroke-width="3"/>
+        <path d="M110 56 L112 42 L124 52 Z" fill="var(--inner-fill, #FFF2B2)" stroke-width="3"/>
+        <path d="M126 78 L138 72 L134 88 Z" fill="var(--inner-fill, #FFF2B2)" stroke-width="3"/>
+        <!-- Body -->
+        <path d="M62 170 C50 130, 62 56, 102 56 C130 56, 136 86, 132 118 C148 126, 166 136, 174 128 C168 158, 146 172, 118 172 L62 172 Z" fill="var(--accent-fill, #C9F0E1)"/>
+        <ellipse cx="96" cy="90" rx="22" ry="18" fill="#FFF" stroke="none" opacity="0.5"/>
+        <circle cx="88" cy="84" r="4.5" fill="currentColor" stroke="none"/>
+        <path d="M72 98 C78 104, 88 104, 92 98"/>
+        <!-- Spots -->
+        <circle cx="110" cy="134" r="6" fill="var(--inner-fill, #FFF2B2)" stroke-width="2.5"/>
+        <circle cx="90" cy="150" r="8" fill="var(--inner-fill, #FFF2B2)" stroke-width="2.5"/>
+      </g>
+    </symbol>
+
+    <!-- Cat -->
+    <symbol id="svg-cat" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M62 84 L58 38 L92 66 Z" fill="var(--accent-fill, #FFD6E0)"/>
+        <path d="M138 84 L142 38 L108 66 Z" fill="var(--accent-fill, #FFD6E0)"/>
+        <ellipse cx="100" cy="152" rx="34" ry="30" fill="var(--accent-fill, #FFD6E0)"/>
+        <ellipse cx="100" cy="104" rx="44" ry="36" fill="var(--accent-fill, #FFD6E0)"/>
+        <circle cx="82" cy="102" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="118" cy="102" r="4.5" fill="currentColor" stroke="none"/>
+        <path d="M95 110 L105 110 L100 116 Z" fill="#FF758F" stroke-width="2.5"/>
+        <!-- Whiskers -->
+        <path d="M46 104 L68 108 M46 116 L68 114" stroke-width="3"/>
+        <path d="M154 104 L132 108 M154 116 L132 114" stroke-width="3"/>
+      </g>
+    </symbol>
+
+    <!-- Koala -->
+    <symbol id="svg-koala" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="52" cy="84" r="22" fill="var(--accent-fill, #E2D4F0)"/>
+        <circle cx="148" cy="84" r="22" fill="var(--accent-fill, #E2D4F0)"/>
+        <circle cx="52" cy="84" r="10" fill="#FFF" stroke-width="2.5"/>
+        <circle cx="148" cy="84" r="10" fill="#FFF" stroke-width="2.5"/>
+        <ellipse cx="100" cy="104" rx="44" ry="38" fill="var(--accent-fill, #E2D4F0)"/>
+        <ellipse cx="100" cy="112" rx="12" ry="15" fill="currentColor"/>
+        <circle cx="76" cy="98" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="124" cy="98" r="4.5" fill="currentColor" stroke="none"/>
+        <path d="M92 132 C96 136, 104 136, 108 132"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-pastelPink/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastelPink via-pastelYellow to-pastelMint flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Crayon / Rainbow SVG icon -->
+            <svg class="w-7 h-7 text-plum" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 26 C6 15, 30 15, 30 26" stroke="#FF758F" stroke-width="3.5"/>
+              <path d="M10.5 26 C10.5 19, 25.5 19, 25.5 26" stroke="#6C5CE7" stroke-width="3"/>
+              <path d="M15 26 C15 23, 21 23, 21 26" stroke="#2BB696" stroke-width="3"/>
+              <circle cx="18" cy="10" r="2.2" fill="#FFD166" stroke="none"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-plum">LONA <span class="text-coral">COLORING</span></span>
+            <span class="text-[11px] font-bold tracking-wide text-plumLight mt-0.5">Little Hands, Big Imagination.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 font-bold text-plum/85">
+          <a href="#home" class="hover:text-coral transition-colors">Home</a>
+          <a href="#shop" class="hover:text-coral transition-colors">Shop</a>
+          <a href="#free-pages" class="hover:text-coral transition-colors">Free Pages</a>
+          <a href="#about" class="hover:text-coral transition-colors">About</a>
+          <a href="#contact" class="hover:text-coral transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Search, Cart, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#shop" onclick="focusSearch()" aria-label="Search coloring books" class="p-2.5 rounded-full hover:bg-pastelPink/50 text-plum transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/></svg>
+          </a>
+          <button onclick="openCart()" aria-label="Open shopping cart" class="relative p-2.5 rounded-full bg-pastelPink/40 hover:bg-pastelPink/80 text-plum transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 6h13M7 13L5.4 5M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+            <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coral text-white text-xs font-extrabold flex items-center justify-center shadow-sm">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="Toggle menu" class="md:hidden p-2.5 rounded-full hover:bg-pastelLavender/50 text-plum transition-colors">
+            <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-pastelPink/40 px-4 py-4 space-y-2 shadow-soft">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-plum hover:bg-pastelPink/40">Home</a>
+      <a href="#shop" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-plum hover:bg-pastelPink/40">Shop</a>
+      <a href="#free-pages" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-plum hover:bg-pastelPink/40">Free Pages</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-plum hover:bg-pastelPink/40">About</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-plum hover:bg-pastelPink/40">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-20 sm:pt-14 sm:pb-28 bg-gradient-to-b from-cream via-[#FFF4F6] to-cream">
+      <!-- Soft pastel background blobs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-pastelPink/40 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-10 -right-24 w-96 h-96 rounded-full bg-pastelLavender/50 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-pastelMint/40 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Copy -->
+          <div class="text-center lg:text-left">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastelYellow/80 text-plum font-bold text-sm shadow-sm mb-6">
+              <span>✨</span> Little Hands, Big Imagination.
+            </span>
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-plum leading-[1.1] tracking-tight mb-6">
+              Make Every Day <span class="text-coral relative inline-block">Colorful!<span class="absolute bottom-1 left-0 w-full h-3 bg-pastelYellow/60 -z-10 rounded-full"></span></span>
+            </h1>
+            <p class="text-lg sm:text-xl text-plumLight max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              Playful, screen-free coloring books and instant printable PDF pages crafted especially for curious kids <strong>ages 4–8</strong>. Thick, friendly lines and adorable animals loved by parents and teachers worldwide.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <a href="#shop" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-coral hover:bg-coralDark text-white font-heading text-lg font-semibold shadow-pop transition-all hover:-translate-y-0.5">
+                Shop Now
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="#free-pages" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-pastelMint/40 text-plum border-2 border-pastelMint font-heading text-lg font-semibold shadow-soft transition-all hover:-translate-y-0.5">
+                🎁 Get Free Pages
+              </a>
+            </div>
+            <!-- Trust badges -->
+            <div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-bold text-plumLight">
+              <span class="flex items-center gap-1.5">✅ Ages 4–8</span>
+              <span class="flex items-center gap-1.5">✅ Screen-Free Fun</span>
+              <span class="flex items-center gap-1.5">✅ Print & PDF</span>
+              <span class="flex items-center gap-1.5">🌍 Loved Worldwide</span>
+            </div>
+          </div>
+
+          <!-- 3 Angled Book Cover Mockups -->
+          <div class="relative flex items-center justify-center h-[360px] sm:h-[430px]">
+            <!-- Left Book -->
+            <div class="animate-float-delayed absolute left-2 sm:left-6 lg:left-0 w-44 sm:w-52 h-60 sm:h-72 rounded-2xl book-mockup bg-pastelLavender p-4 flex flex-col justify-between items-center text-center" style="--tw-rotate: -10deg; transform: rotate(-10deg);">
+              <span class="text-[10px] uppercase tracking-wider font-extrabold bg-white/80 text-indigoPop px-2.5 py-0.5 rounded-full">Printable PDF</span>
+              <svg class="w-28 h-28 text-plum" style="--accent-fill:#E2D4F0; --inner-fill:#FFF2B2;"><use href="#svg-owl"/></svg>
+              <div>
+                <p class="font-heading font-bold text-plum text-base leading-tight">Sleepy Woodland Owls</p>
+                <p class="text-[11px] font-bold text-plumLight mt-0.5">Ages 4–8 • 30 Pages</p>
+              </div>
+            </div>
+
+            <!-- Right Book -->
+            <div class="animate-float-delayed absolute right-2 sm:right-6 lg:right-0 w-44 sm:w-52 h-60 sm:h-72 rounded-2xl book-mockup bg-pastelMint p-4 flex flex-col justify-between items-center text-center" style="--tw-rotate: 9deg; transform: rotate(9deg);">
+              <span class="text-[10px] uppercase tracking-wider font-extrabold bg-white/80 text-mintPop px-2.5 py-0.5 rounded-full">New Arrival</span>
+              <svg class="w-28 h-28 text-plum" style="--accent-fill:#C9F0E1; --inner-fill:#FFF2B2;"><use href="#svg-dino"/></svg>
+              <div>
+                <p class="font-heading font-bold text-plum text-base leading-tight">Friendly Dino Adventures</p>
+                <p class="text-[11px] font-bold text-plumLight mt-0.5">Ages 4–8 • 40 Pages</p>
+              </div>
+            </div>
+
+            <!-- Center Hero Book -->
+            <div class="animate-float relative z-10 w-52 sm:w-64 h-72 sm:h-88 rounded-2xl book-mockup bg-pastelPink p-5 flex flex-col justify-between items-center text-center border-2 border-white/70" style="--tw-rotate: 0deg;">
+              <span class="text-xs uppercase tracking-wider font-extrabold bg-white text-coral px-3 py-1 rounded-full shadow-sm">★ Best Seller</span>
+              <svg class="w-36 h-36 sm:w-40 sm:h-40 text-plum" style="--body-fill:#FFF; --inner-fill:#FFD6E0; --accent-fill:#FFF2B2;"><use href="#svg-bunny"/></svg>
+              <div>
+                <p class="font-heading font-bold text-plum text-xl leading-tight">Cute Animals Big Coloring Book</p>
+                <p class="text-xs font-bold text-plumLight mt-1">Ages 4–8 • 50 Thick Pages</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Wavy Divider -->
+      <div class="w-full overflow-hidden leading-none mt-12 -mb-20 sm:-mb-28">
+        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16">
+          <path d="M0 40 C240 80, 480 0, 720 40 C960 80, 1200 0, 1440 40 L1440 80 L0 80 Z" fill="#FFFBF5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-pastelLavender/70 text-indigoPop font-bold text-xs uppercase tracking-wider mb-3">Our Collection</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum mb-3">Coloring Books & Printables</h2>
+        <p class="text-plumLight text-base sm:text-lg">Thoughtfully illustrated for kids ages 4–8. Choose paperback books shipped worldwide or instant downloadable PDF packs.</p>
+      </div>
+
+      <!-- Controls: Search, Filters, Sort -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-pastelPink/40 mb-10 space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <!-- Search -->
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-plumLight absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/></svg>
+            <input id="search-input" type="text" placeholder="Search bunnies, dinosaurs, printable PDFs..." aria-label="Search products"
+              class="w-full pl-11 pr-4 py-3 rounded-2xl bg-cream border border-pastelLavender focus:border-coral focus:ring-2 focus:ring-pastelPink outline-none text-plum font-semibold placeholder:text-plumLight/60 transition-all">
+          </div>
+          <!-- Sort -->
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-sm font-bold text-plumLight whitespace-nowrap">Sort by:</label>
+            <select id="sort-select" class="px-4 py-3 rounded-2xl bg-cream border border-pastelLavender text-plum font-bold outline-none focus:border-coral cursor-pointer">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="filter-pills" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="no-results" class="hidden text-center py-16">
+        <p class="font-heading text-2xl font-bold text-plum mb-2">Oops! No coloring books found.</p>
+        <p class="text-plumLight mb-5">Try clearing your search or choosing a different category.</p>
+        <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-pastelLavender text-plum font-bold hover:bg-pastelPink transition-colors">Show All Products</button>
+      </div>
+    </section>
+
+    <!-- FREE COLORING PAGES SECTION -->
+    <section id="free-pages" class="py-16 sm:py-24 bg-gradient-to-br from-pastelMint/35 via-cream to-pastelYellow/35 border-y border-pastelMint/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-4 py-1 rounded-full bg-white text-mintPop font-bold text-xs uppercase tracking-wider shadow-sm mb-3">Try Before You Buy</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum mb-3">Free Printable Coloring Pages</h2>
+          <p class="text-plumLight text-base sm:text-lg">Grab these adorable black-and-white sample pages right now! Click <strong>Print / Save as PDF</strong> for a crisp, printer-friendly sheet.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 mb-14">
+          <!-- Free Page 1: Bunny -->
+          <div class="bg-white rounded-3xl p-5 shadow-card border border-pastelMint flex flex-col">
+            <div class="aspect-[4/4.3] rounded-2xl border-2 border-dashed border-plum/20 bg-white flex items-center justify-center p-4 mb-4">
+              <svg class="w-44 h-44 text-plum" style="--body-fill:#FFF; --inner-fill:#FFF; --accent-fill:#FFF;"><use href="#svg-bunny"/></svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum">Cute Bunny Meadow</h3>
+            <p class="text-sm text-plumLight mb-4 flex-1">Friendly big-eared bunny with a flower. Thick, easy lines for ages 4–8.</p>
+            <button onclick="printFreePage('svg-bunny', 'Cute Bunny Meadow')" class="w-full py-3 rounded-2xl bg-mintPop hover:bg-mintPop/90 text-white font-heading font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+              Print / Save as PDF
+            </button>
+          </div>
+
+          <!-- Free Page 2: Fox -->
+          <div class="bg-white rounded-3xl p-5 shadow-card border border-pastelPink flex flex-col">
+            <div class="aspect-[4/4.3] rounded-2xl border-2 border-dashed border-plum/20 bg-white flex items-center justify-center p-4 mb-4">
+              <svg class="w-44 h-44 text-plum" style="--accent-fill:#FFF; --inner-fill:#FFF;"><use href="#svg-fox"/></svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum">Happy Woodland Fox</h3>
+            <p class="text-sm text-plumLight mb-4 flex-1">A smiling little fox under the stars. Great for crayons, markers, or pencils.</p>
+            <button onclick="printFreePage('svg-fox', 'Happy Woodland Fox')" class="w-full py-3 rounded-2xl bg-coral hover:bg-coralDark text-white font-heading font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+              Print / Save as PDF
+            </button>
+          </div>
+
+          <!-- Free Page 3: Owl -->
+          <div class="bg-white rounded-3xl p-5 shadow-card border border-pastelLavender flex flex-col">
+            <div class="aspect-[4/4.3] rounded-2xl border-2 border-dashed border-plum/20 bg-white flex items-center justify-center p-4 mb-4">
+              <svg class="w-44 h-44 text-plum" style="--accent-fill:#FFF; --inner-fill:#FFF;"><use href="#svg-owl"/></svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-plum">Sleepy Night Owl</h3>
+            <p class="text-sm text-plumLight mb-4 flex-1">Cozy owl perched on a leafy branch with a crescent moon. Calm bedtime coloring.</p>
+            <button onclick="printFreePage('svg-owl', 'Sleepy Night Owl')" class="w-full py-3 rounded-2xl bg-indigoPop hover:bg-indigoPop/90 text-white font-heading font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+              Print / Save as PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Newsletter signup box -->
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-pastelYellow flex flex-col md:flex-row items-center gap-6">
+          <div class="flex-1 text-center md:text-left">
+            <h3 class="font-heading text-2xl font-bold text-plum mb-1">Get 5 Bonus Pages Every Month!</h3>
+            <p class="text-sm text-plumLight">Join parents and teachers worldwide for free seasonal coloring sheets and new release perks.</p>
+          </div>
+          <form onsubmit="handleNewsletter(event)" class="w-full md:w-auto flex flex-col sm:flex-row gap-2">
+            <input type="email" required placeholder="you@example.com" aria-label="Email address" class="px-4 py-3 rounded-2xl bg-cream border border-pastelLavender focus:border-coral outline-none font-semibold text-plum w-full sm:w-60">
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-plum hover:bg-coral text-white font-heading font-semibold transition-colors whitespace-nowrap">Join Free</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Story -->
+        <div>
+          <span class="inline-block px-4 py-1 rounded-full bg-pastelPink/60 text-coral font-bold text-xs uppercase tracking-wider mb-3">Our Story</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum mb-5">Made with Love for Little Hands & Big Imaginations</h2>
+          <p class="text-plumLight text-lg leading-relaxed mb-4">
+            <strong>Lona Coloring</strong> was born from a simple belief: childhood should be full of wonder, calm focus, and joyful creativity—away from glowing screens.
+          </p>
+          <p class="text-plumLight text-lg leading-relaxed mb-8">
+            Every page we create is thoughtfully drawn with bold, friendly outlines and charming animal characters so children ages 4–8 feel proud of every masterpiece they color. Whether it’s a rainy afternoon in London, a classroom activity in Toronto, or a birthday gift in Sydney or New York, we bring smiles straight to your table.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-pastelPink/30 rounded-2xl p-4">
+              <p class="text-2xl mb-1">🖍️</p>
+              <h4 class="font-heading font-bold text-plum text-base">Thick Lines</h4>
+              <p class="text-xs text-plumLight mt-1">Easy to stay inside for growing fine motor skills.</p>
+            </div>
+            <div class="bg-pastelLavender/40 rounded-2xl p-4">
+              <p class="text-2xl mb-1">🌟</p>
+              <h4 class="font-heading font-bold text-plum text-base">Confidence</h4>
+              <p class="text-xs text-plumLight mt-1">Playful, uncluttered art kids are excited to finish.</p>
+            </div>
+            <div class="bg-pastelMint/45 rounded-2xl p-4">
+              <p class="text-2xl mb-1">🍎</p>
+              <h4 class="font-heading font-bold text-plum text-base">Parent Friendly</h4>
+              <p class="text-xs text-plumLight mt-1">Clean, wholesome themes loved by teachers too.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Illustration Collage Card -->
+        <div class="relative bg-gradient-to-br from-pastelYellow/50 via-pastelPink/30 to-pastelLavender/40 rounded-[2.5rem] p-8 sm:p-10 shadow-soft border border-white">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white rounded-3xl p-4 flex flex-col items-center justify-center shadow-sm">
+              <svg class="w-28 h-28 text-plum" style="--accent-fill:#FFE0B5; --inner-fill:#FFD6E0;"><use href="#svg-bear"/></svg>
+              <span class="font-heading font-bold text-sm text-plum mt-1">Cozy Friends</span>
+            </div>
+            <div class="bg-white rounded-3xl p-4 flex flex-col items-center justify-center shadow-sm translate-y-4">
+              <svg class="w-28 h-28 text-plum" style="--accent-fill:#FFD6E0;"><use href="#svg-cat"/></svg>
+              <span class="font-heading font-bold text-sm text-plum mt-1">Sweet Kitties</span>
+            </div>
+            <div class="bg-white rounded-3xl p-4 flex flex-col items-center justify-center shadow-sm">
+              <svg class="w-28 h-28 text-plum" style="--accent-fill:#E2D4F0;"><use href="#svg-koala"/></svg>
+              <span class="font-heading font-bold text-sm text-plum mt-1">Kind Animals</span>
+            </div>
+            <div class="bg-white rounded-3xl p-4 flex flex-col items-center justify-center shadow-sm translate-y-4">
+              <svg class="w-28 h-28 text-plum"><use href="#svg-panda"/></svg>
+              <span class="font-heading font-bold text-sm text-plum mt-1">Happy Pandas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-24 bg-pastelLavender/25 border-t border-pastelLavender/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-5 gap-10 items-start">
+          <div class="md:col-span-2">
+            <span class="inline-block px-4 py-1 rounded-full bg-white text-indigoPop font-bold text-xs uppercase tracking-wider shadow-sm mb-3">Say Hello</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum mb-4">We’d Love to Hear From You!</h2>
+            <p class="text-plumLight mb-6 leading-relaxed">
+              Questions about classroom packs, printable downloads, or wholesale orders? Send us a note and our friendly team will reply within 1–2 business days.
+            </p>
+            <div class="space-y-3 text-sm font-bold text-plum">
+              <p class="flex items-center gap-2.5"><span>🌍</span> Worldwide Support (USA, UK, CA, AU & more)</p>
+              <p class="flex items-center gap-2.5"><span>✉️</span> hello@lonacoloring.com</p>
+            </div>
+            <div class="mt-7 flex gap-3">
+              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum hover:bg-pastelPink transition-colors font-bold text-xs">IG</a>
+              <a href="#contact" aria-label="Pinterest" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum hover:bg-pastelPink transition-colors font-bold text-xs">PI</a>
+              <a href="#contact" aria-label="TikTok" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum hover:bg-pastelPink transition-colors font-bold text-xs">TT</a>
+              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum hover:bg-pastelPink transition-colors font-bold text-xs">YT</a>
+            </div>
+          </div>
+
+          <form onsubmit="handleContact(event)" class="md:col-span-3 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-white space-y-4">
+            <div>
+              <label for="contact-name" class="block text-sm font-bold text-plum mb-1.5">Your Name</label>
+              <input id="contact-name" type="text" required placeholder="Emma Wilson" class="w-full px-4 py-3 rounded-2xl bg-cream border border-pastelLavender focus:border-coral outline-none font-semibold text-plum">
+            </div>
+            <div>
+              <label for="contact-email" class="block text-sm font-bold text-plum mb-1.5">Email Address</label>
+              <input id="contact-email" type="email" required placeholder="emma@example.com" class="w-full px-4 py-3 rounded-2xl bg-cream border border-pastelLavender focus:border-coral outline-none font-semibold text-plum">
+            </div>
+            <div>
+              <label for="contact-message" class="block text-sm font-bold text-plum mb-1.5">Message</label>
+              <textarea id="contact-message" rows="4" required placeholder="Tell us how we can help..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-pastelLavender focus:border-coral outline-none font-semibold text-plum resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-coral hover:bg-coralDark text-white font-heading text-lg font-semibold shadow-pop transition-all">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-plum text-cream py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/15 pb-8">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pastelPink flex items-center justify-center text-plum font-heading font-bold text-lg">L</div>
+          <div>
+            <p class="font-heading text-xl font-bold tracking-tight">LONA COLORING</p>
+            <p class="text-xs text-cream/70">Little Hands, Big Imagination.</p>
+          </div>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-6 text-sm font-bold text-cream/85">
+          <a href="#home" class="hover:text-pastelPink transition-colors">Home</a>
+          <a href="#shop" class="hover:text-pastelPink transition-colors">Shop</a>
+          <a href="#free-pages" class="hover:text-pastelPink transition-colors">Free Pages</a>
+          <a href="#about" class="hover:text-pastelPink transition-colors">About</a>
+          <a href="#contact" class="hover:text-pastelPink transition-colors">Contact</a>
+        </nav>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/65">
+        <p>© 2026 Lona Coloring. All rights reserved.</p>
+        <p>Prices shown in USD ($). Storefront demo ready for Stripe, PayPal, or Gumroad.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-plum/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-pastelPink/60 p-6 sm:p-8">
+      <button onclick="closeProductModal()" aria-label="Close product details" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream hover:bg-pastelPink/60 text-plum flex items-center justify-center font-bold text-xl transition-colors">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-plum/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="bg-cream w-full max-w-md h-full shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between p-5 border-b border-pastelPink/50 bg-white">
+        <h2 class="font-heading text-2xl font-bold text-plum">Your Basket <span id="cart-drawer-count" class="text-base font-normal text-plumLight">(0)</span></h2>
+        <button onclick="closeCart()" aria-label="Close cart" class="w-9 h-9 rounded-full hover:bg-pastelPink/40 text-plum text-2xl flex items-center justify-center">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 bg-white border-t border-pastelPink/50 space-y-3">
+        <div class="flex items-center justify-between text-lg font-bold text-plum">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00 USD</span>
+        </div>
+        <button id="checkout-btn" onclick="openCheckout()" class="w-full py-3.5 rounded-2xl bg-coral hover:bg-coralDark text-white font-heading text-lg font-semibold shadow-pop transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          Proceed to Checkout
+        </button>
+        <p class="text-[11px] text-center text-plumLight">No real payment is charged in this preview storefront.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-plum/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="relative bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8">
+      <button onclick="closeCheckout()" aria-label="Close checkout" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream hover:bg-pastelPink/60 text-plum text-xl flex items-center justify-center">&times;</button>
+      <h2 id="checkout-title" class="font-heading text-2xl sm:text-3xl font-bold text-plum mb-2">Checkout</h2>
+      <div class="bg-pastelYellow/60 border border-yellow-300 rounded-2xl p-3.5 text-xs text-plum font-semibold mb-5">
+        <strong>Demo Storefront Notice:</strong> No real payment is processed yet. This interface is ready to connect to <strong>Stripe Payment Links</strong>, <strong>PayPal</strong>, or <strong>Gumroad</strong> with zero monthly fees.
+      </div>
+      <form onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Full Name</label>
+            <input type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-pastelLavender outline-none focus:border-coral text-sm font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Email (for PDF delivery)</label>
+            <input type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-pastelLavender outline-none focus:border-coral text-sm font-semibold">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1">Country</label>
+          <select class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-pastelLavender outline-none focus:border-coral text-sm font-semibold">
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Other International</option>
+          </select>
+        </div>
+        <div class="bg-cream rounded-2xl p-4 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plumLight">Order Summary</p>
+          <div id="checkout-summary" class="text-sm text-plum space-y-1"></div>
+          <div class="border-t border-pastelLavender pt-2 flex justify-between font-bold text-plum">
+            <span>Total (USD)</span>
+            <span id="checkout-total">$0.00</span>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-indigoPop hover:bg-indigoPop/90 text-white font-heading text-lg font-semibold shadow-sm transition-all">
+          Test Checkout Flow (No Charge)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // -----------------------------------------
+    // 1. PRODUCT CATALOG DATA
+    // -----------------------------------------
+    const PRODUCTS = [
+      {
+        id: 'cute-animals-big',
+        title: 'Cute Animals Big Coloring Book',
+        category: 'Cute Animals',
+        tags: ['Best Sellers', 'Cute Animals'],
+        badge: 'Best Seller',
+        badgeColor: 'bg-pastelPink text-coralDark',
+        coverBg: 'bg-pastelPink',
+        svg: 'svg-bunny',
+        svgVars: '--body-fill:#FFF; --inner-fill:#FFD6E0; --accent-fill:#FFF2B2;',
+        price: 9.99,
+        age: '4–8 years',
+        pages: 50,
+        format: 'Paperback (8.5" × 11")',
+        shortDesc: '50 joyful animal pages with thick, easy-to-color lines for little hands.',
+        fullDesc: 'Packed with smiling bunnies, playful puppies, sleepy bears, and meadow friends! Single-sided pages help prevent bleed-through from markers and crayons.'
+      },
+      {
+        id: 'woodland-fox-pdf',
+        title: 'Happy Woodland Friends Pack',
+        category: 'Printable Pages',
+        tags: ['Printable Pages', 'Best Sellers'],
+        badge: 'Printable PDF',
+        badgeColor: 'bg-pastelLavender text-indigoPop',
+        coverBg: 'bg-pastelYellow',
+        svg: 'svg-fox',
+        svgVars: '--accent-fill:#FFB085; --inner-fill:#FFF2B2;',
+        price: 4.99,
+        age: '4–8 years',
+        pages: 25,
+        format: 'Instant Printable PDF (US Letter & A4)',
+        shortDesc: 'Download and print cute forest foxes, deer, and hedgehogs again and again!',
+        fullDesc: 'Perfect for busy parents, homeschoolers, and classroom teachers. Print as many copies as you need at home or your local print shop.'
+      },
+      {
+        id: 'sleepy-owls-pdf',
+        title: 'Sleepy Woodland Owls',
+        category: 'Printable Pages',
+        tags: ['Printable Pages', 'New Arrivals'],
+        badge: 'New',
+        badgeColor: 'bg-pastelMint text-mintPop',
+        coverBg: 'bg-pastelLavender',
+        svg: 'svg-owl',
+        svgVars: '--accent-fill:#E2D4F0; --inner-fill:#FFF2B2;',
+        price: 5.49,
+        age: '4–8 years',
+        pages: 30,
+        format: 'Instant Printable PDF',
+        shortDesc: 'Calm, cozy owl scenes with stars and moons for relaxing bedtime coloring.',
+        fullDesc: 'Designed to help little ones wind down after a big day. Includes 30 charming black-and-white sheets with extra-friendly outlines.'
+      },
+      {
+        id: 'friendly-dinos',
+        title: 'Friendly Dino Adventures',
+        category: 'Cute Animals',
+        tags: ['New Arrivals', 'Cute Animals'],
+        badge: 'New',
+        badgeColor: 'bg-pastelMint text-mintPop',
+        coverBg: 'bg-pastelMint',
+        svg: 'svg-dino',
+        svgVars: '--accent-fill:#C9F0E1; --inner-fill:#FFF2B2;',
+        price: 10.99,
+        age: '4–8 years',
+        pages: 40,
+        format: 'Paperback (8.5" × 11")',
+        shortDesc: 'Smiling baby dinosaurs, volcanoes, and tropical leaves ready for color!',
+        fullDesc: 'No scary teeth here—only sweet, goofy dinosaurs playing in prehistoric meadows. Encourages creativity, storytelling, and color recognition.'
+      },
+      {
+        id: 'cozy-bears',
+        title: 'Cozy Bears & Sweet Treats',
+        category: 'Cute Animals',
+        tags: ['Best Sellers', 'Cute Animals'],
+        badge: 'Best Seller',
+        badgeColor: 'bg-pastelPink text-coralDark',
+        coverBg: 'bg-[#FFE8D6]',
+        svg: 'svg-bear',
+        svgVars: '--accent-fill:#FFE0B5; --inner-fill:#FFD6E0;',
+        price: 8.99,
+        age: '4–7 years',
+        pages: 36,
+        format: 'Paperback (8.5" × 11")',
+        shortDesc: 'Adorable teddy bears having picnics, baking cupcakes, and sipping cocoa.',
+        fullDesc: 'A heartwarming collection that turns rainy afternoons into cozy art time. Great for gifting to birthdays and holidays.'
+      },
+      {
+        id: 'happy-pandas-pdf',
+        title: 'Playful Pandas Printable Pack',
+        category: 'Printable Pages',
+        tags: ['Printable Pages', 'Cute Animals'],
+        badge: 'Printable PDF',
+        badgeColor: 'bg-pastelLavender text-indigoPop',
+        coverBg: 'bg-[#E9F5F9]',
+        svg: 'svg-panda',
+        svgVars: '',
+        price: 3.99,
+        age: '4–8 years',
+        pages: 20,
+        format: 'Instant Printable PDF',
+        shortDesc: '20 sweet bamboo-munching pandas ready for instant home printing.',
+        fullDesc: 'High-resolution PDF formatted for both US Letter and A4 paper sizes. Print your favorite page over and over!'
+      },
+      {
+        id: 'sweet-kitties',
+        title: 'Sweet Kitties Coloring Book',
+        category: 'Cute Animals',
+        tags: ['New Arrivals', 'Cute Animals'],
+        badge: 'New',
+        badgeColor: 'bg-pastelMint text-mintPop',
+        coverBg: 'bg-[#FCE4EC]',
+        svg: 'svg-cat',
+        svgVars: '--accent-fill:#FFD6E0;',
+        price: 9.49,
+        age: '4–8 years',
+        pages: 42,
+        format: 'Paperback (8.5" × 11")',
+        shortDesc: 'Purr-fect kittens playing with yarn, flowers, and cardboard boxes.',
+        fullDesc: 'A must-have for young cat lovers! Bold outlines make it easy for preschoolers and early elementary kids to color with pride.'
+      },
+      {
+        id: 'mega-bundle',
+        title: 'Lona Coloring Mega Bundle (3 Books)',
+        category: 'Bundles',
+        tags: ['Bundles', 'Best Sellers', 'Printable Pages'],
+        badge: 'Save 30%',
+        badgeColor: 'bg-pastelYellow text-plum',
+        coverBg: 'bg-gradient-to-br from-pastelPink via-pastelYellow to-pastelMint',
+        svg: 'svg-koala',
+        svgVars: '--accent-fill:#E2D4F0;',
+        price: 12.99,
+        age: '4–8 years',
+        pages: 90,
+        format: 'Instant Printable PDF Bundle',
+        shortDesc: 'Get 90 pages across Animals, Woodland Owls, and Friendly Dinos in one pack!',
+        fullDesc: 'Our best value for families and teachers! Three full printable coloring books (90 unique pages) delivered together.'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Cute Animals', 'Printable Pages', 'New Arrivals', 'Best Sellers', 'Bundles'];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let sortBy = 'featured';
+    let cart = JSON.parse(localStorage.getItem('lona_cart') || '[]');
+
+    // -----------------------------------------
+    // 2. RENDER FILTERS & PRODUCTS
+    // -----------------------------------------
+    function renderFilterPills() {
+      const container = document.getElementById('filter-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-sm font-bold transition-all ${
+          active
+            ? 'bg-plum text-white shadow-sm'
+            : 'bg-cream text-plum hover:bg-pastelPink/50'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory || p.tags.includes(activeCategory);
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || p.title.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+      if (sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+      if (sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const noResults = document.getElementById('no-results');
+      const items = getFilteredProducts();
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      grid.innerHTML = items.map(p => `
+        <article class="group bg-white rounded-3xl p-4 shadow-card border border-pastelPink/30 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+          <!-- Book Cover Mockup -->
+          <div onclick="openProductModal('${p.id}')" class="cursor-pointer relative ${p.coverBg} rounded-2xl aspect-[4/4.6] p-5 flex flex-col items-center justify-center book-mockup mb-4 overflow-hidden">
+            <span class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${p.badgeColor} shadow-sm">${p.badge}</span>
+            <svg class="w-32 h-32 text-plum group-hover:scale-105 transition-transform duration-300" style="${p.svgVars}"><use href="#${p.svg}"/></svg>
+            <span class="mt-2 text-[11px] font-bold text-plum/80 bg-white/70 px-2.5 py-0.5 rounded-full">Ages ${p.age} • ${p.pages}p</span>
+          </div>
+          <!-- Details -->
+          <h3 onclick="openProductModal('${p.id}')" class="cursor-pointer font-heading text-lg font-bold text-plum leading-snug hover:text-coral transition-colors mb-1">${p.title}</h3>
+          <p class="text-xs text-plumLight mb-3 flex-1">${p.shortDesc}</p>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-heading text-xl font-bold text-plum">$${p.price.toFixed(2)} <span class="text-xs font-body font-bold text-plumLight">USD</span></span>
+            <span class="text-[11px] font-bold text-plumLight">${p.format.includes('PDF') ? 'PDF' : 'Print'}</span>
+          </div>
+          <!-- Actions -->
+          <div class="flex gap-2">
+            <button onclick="openProductModal('${p.id}')" class="flex-1 py-2.5 rounded-xl bg-cream hover:bg-pastelLavender/50 text-plum font-bold text-sm transition-colors">Quick View</button>
+            <button onclick="addToCart('${p.id}')" class="flex-1 py-2.5 rounded-xl bg-coral hover:bg-coralDark text-white font-bold text-sm shadow-sm transition-colors">Add to Cart</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilterPills();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      sortBy = 'featured';
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      renderFilterPills();
+      renderProducts();
+    }
+
+    function focusSearch() {
+      setTimeout(() => document.getElementById('search-input').focus(), 300);
+    }
+
+    // -----------------------------------------
+    // 3. PRODUCT DETAILS MODAL
+    // -----------------------------------------
+    function openProductModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-7 items-center">
+          <div class="space-y-3">
+            <div class="${p.coverBg} rounded-2xl aspect-[4/4.4] p-6 flex flex-col items-center justify-center book-mockup">
+              <span class="mb-2 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${p.badgeColor}">${p.badge}</span>
+              <svg class="w-40 h-40 text-plum" style="${p.svgVars}"><use href="#${p.svg}"/></svg>
+            </div>
+            <div class="flex items-center justify-between bg-cream rounded-xl px-4 py-2 text-xs font-bold text-plumLight">
+              <span>Preview: Thick black-and-white lines inside!</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-coral">${p.category}</span>
+            <h2 id="modal-title" class="font-heading text-2xl sm:text-3xl font-bold text-plum mt-1 mb-2">${p.title}</h2>
+            <p class="font-heading text-3xl font-bold text-plum mb-4">$${p.price.toFixed(2)} <span class="text-sm font-body text-plumLight">USD</span></p>
+            <p class="text-plumLight text-sm leading-relaxed mb-5">${p.fullDesc}</p>
+            <ul class="space-y-2 text-sm text-plum font-semibold bg-cream rounded-2xl p-4 mb-6">
+              <li>🎂 <strong>Recommended Age:</strong> ${p.age}</li>
+              <li>📄 <strong>Number of Pages:</strong> ${p.pages} pages</li>
+              <li>📦 <strong>Format:</strong> ${p.format}</li>
+            </ul>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="addToCart('${p.id}'); closeProductModal();" class="flex-1 py-3.5 rounded-2xl bg-coral hover:bg-coralDark text-white font-heading font-semibold shadow-pop transition-all">Add to Cart</button>
+              <button onclick="buyNow('${p.id}')" class="flex-1 py-3.5 rounded-2xl bg-plum hover:bg-indigoPop text-white font-heading font-semibold transition-all">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function buyNow(id) {
+      addToCart(id, false);
+      closeProductModal();
+      openCheckout();
+    }
+
+    // -----------------------------------------
+    // 4. SHOPPING CART (localStorage)
+    // -----------------------------------------
+    function saveCart() {
+      localStorage.setItem('lona_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(id, showNotice = true) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      saveCart();
+      if (showNotice) {
+        const p = PRODUCTS.find(x => x.id === id);
+        showToast(`Added "${p.title}" to basket!`);
+      }
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(x => x.id !== id);
+      saveCart();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      const drawerCount = document.getElementById('cart-drawer-count');
+      const container = document.getElementById('cart-items');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      drawerCount.textContent = `(${totalItems})`;
+      const total = getCartTotal();
+      subtotalEl.textContent = `$${total.toFixed(2)} USD`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 text-plumLight">
+            <p class="text-4xl mb-3">🧺</p>
+            <p class="font-heading text-lg font-bold text-plum">Your basket is empty</p>
+            <p class="text-sm mt-1">Add a coloring book to get started!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="flex gap-3 bg-white rounded-2xl p-3 shadow-sm border border-pastelPink/40">
+            <div class="w-16 h-20 rounded-xl ${p.coverBg} flex items-center justify-center shrink-0">
+              <svg class="w-12 h-12 text-plum" style="${p.svgVars}"><use href="#${p.svg}"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-heading font-bold text-plum text-sm leading-tight truncate">${p.title}</h4>
+              <p class="text-xs text-plumLight mt-0.5">$${p.price.toFixed(2)} USD</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center gap-2 bg-cream rounded-full px-2 py-0.5">
+                  <button onclick="updateQty('${p.id}', -1)" class="w-6 h-6 font-bold text-plum hover:text-coral">−</button>
+                  <span class="text-xs font-extrabold">${item.qty}</span>
+                  <button onclick="updateQty('${p.id}', 1)" class="w-6 h-6 font-bold text-plum hover:text-coral">+</button>
+                </div>
+                <button onclick="removeFromCart('${p.id}')" class="text-xs font-bold text-plumLight hover:text-coral">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    // -----------------------------------------
+    // 5. CHECKOUT MODAL
+    // -----------------------------------------
+    function openCheckout() {
+      closeCart();
+      const summary = document.getElementById('checkout-summary');
+      summary.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return `<div class="flex justify-between"><span>${item.qty}× ${p.title}</span><span>$${(p.price * item.qty).toFixed(2)}</span></div>`;
+      }).join('');
+      document.getElementById('checkout-total').textContent = `$${getCartTotal().toFixed(2)} USD`;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      closeCheckout();
+      showToast('Demo order submitted! Ready to connect Stripe or PayPal.');
+    }
+
+    // -----------------------------------------
+    // 6. PRINTABLE FREE COLORING PAGE
+    // -----------------------------------------
+    function printFreePage(symbolId, title) {
+      const symbol = document.getElementById(symbolId);
+      if (!symbol) return;
+      const win = window.open('', '_blank', 'width=800,height=950');
+      if (!win) {
+        showToast('Please allow pop-ups to print the coloring page.');
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <title>${title} — Lona Coloring Free Page</title>
+          <style>
+            body { margin: 0; padding: 36px; font-family: sans-serif; text-align: center; color: #222; }
+            .frame { border: 4px dashed #444; border-radius: 28px; padding: 40px 20px; max-width: 680px; margin: 0 auto; }
+            h1 { font-size: 28px; margin: 0 0 8px; }
+            p { font-size: 13px; color: #666; margin: 0 0 24px; }
+            svg { width: 420px; height: 420px; color: #111; --body-fill:#FFF; --accent-fill:#FFF; --inner-fill:#FFF; }
+            .footer { margin-top: 24px; font-size: 12px; color: #777; }
+            @media print { .no-print { display: none; } body { padding: 12px; } }
+          </style>
+        </head>
+        <body>
+          <div class="frame">
+            <h1>${title}</h1>
+            <p>Color me in! • Lona Coloring — Little Hands, Big Imagination.</p>
+            <svg viewBox="0 0 200 200">${symbol.innerHTML}</svg>
+            <div class="footer">© 2026 Lona Coloring • Free Printable Sample for Personal & Classroom Use</div>
+          </div>
+          <p class="no-print" style="margin-top:20px;">
+            <button onclick="window.print()" style="padding:12px 28px;font-size:16px;font-weight:bold;border-radius:999px;border:none;background:#FF758F;color:#fff;cursor:pointer;">Print / Save as PDF</button>
+          </p>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    // -----------------------------------------
+    // 7. FORMS, MOBILE MENU & TOAST
+    // -----------------------------------------
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to Lona Coloring! Check your inbox for bonus pages.');
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message sent! We will reply within 1–2 business days.');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-anim bg-plum text-cream px-5 py-3 rounded-2xl shadow-xl font-bold text-sm pointer-events-auto';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // Event listeners
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCart();
+        closeCheckout();
+      }
+    });
+
+    // Init
+    renderFilterPills();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
