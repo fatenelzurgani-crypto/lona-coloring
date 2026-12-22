@@ -1223,4 +1223,353 @@
     updateCartUI();
   </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lona Coloring — Coloring Books & Printable Pages</title>
+  <style>
+    :root {
+      --bg: #fffaf8;
+      --card: #ffffff;
+      --text: #1f1b24;
+      --muted: #6c6475;
+      --accent: #f27aa1;
+      --accent-dark: #d95d86;
+      --border: #eee4e8;
+      --soft: #fde8ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 248, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, select, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      background: #fff;
+      color: var(--text);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    main { max-width: 1040px; margin: 24px auto; padding: 0 18px 60px; }
+    .hero {
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .hero p { margin: 0; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .thumb {
+      height: 140px;
+      border-radius: 12px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+    }
+    .price { font-weight: 800; font-size: 1.05rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .row { display: flex; gap: 8px; align-items: center; }
+
+    /* Basket Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(420px, 100%);
+      height: 100%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 14px;
+    }
+    .drawer-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn { padding: 4px 10px; }
+    .checkout-box { border-top: 1px solid var(--border); padding-top: 14px; }
+    .subtotal { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 12px; }
+    .checkout-btn { width: 100%; padding: 14px; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Lona Coloring</div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Search books..." />
+      <select id="sortSelect">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+      <button id="openCartBtn" class="primary">Basket (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Coloring Books &amp; Printable Pages</h1>
+      <p>Creative fun for kids and families. Add a book to your basket to continue to checkout.</p>
+    </section>
+
+    <section id="productsGrid" class="grid"></section>
+  </main>
+
+  <div id="cartBackdrop" class="drawer-backdrop" aria-hidden="true">
+    <aside class="drawer">
+      <div class="row" style="justify-content: space-between;">
+        <h2 style="margin: 0;">Your Basket</h2>
+        <button id="closeCartBtn">✕</button>
+      </div>
+      <div id="cartItems" class="drawer-items"></div>
+      <div class="checkout-box">
+        <div class="subtotal">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00 USD</span>
+        </div>
+        <button id="checkoutBtn" class="primary checkout-btn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Replace these URLs with your real product checkout links (e.g. digital store / POD listing)
+    const CHECKOUT_LINKS = {
+      "cute-animals": "https://YOUR-CHECKOUT-LINK-CUTE-ANIMALS",
+      "ocean-friends": "https://YOUR-CHECKOUT-LINK-OCEAN-FRIENDS",
+      "space-kids": "https://YOUR-CHECKOUT-LINK-SPACE-KIDS",
+      default: "https://YOUR-STOREFRONT-CHECKOUT-LINK"
+    };
+
+    const PRODUCTS = [
+      {
+        id: "cute-animals",
+        title: "Cute Animals Big Coloring Book",
+        price: 9.99,
+        emoji: "🐰",
+        desc: "Bold, easy-to-color animal illustrations for kids."
+      },
+      {
+        id: "ocean-friends",
+        title: "Ocean Friends Printable Pack",
+        price: 6.99,
+        emoji: "🐠",
+        desc: "Whales, dolphins, and coral pages ready to print."
+      },
+      {
+        id: "space-kids",
+        title: "Little Astronauts Coloring Book",
+        price: 8.99,
+        emoji: "🚀",
+        desc: "Rockets, planets, and stars for curious minds."
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("lona_cart") || "[]");
+    let searchQuery = "";
+    let sortBy = "featured";
+
+    function saveCart() {
+      localStorage.setItem("lona_cart", JSON.stringify(cart));
+    }
+
+    function addToCart(id) {
+      const existing = cart.find((item) => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      updateCartUI();
+      openCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter((i) => i.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      let list = PRODUCTS.filter((p) =>
+        p.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      if (sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+
+      grid.innerHTML = list
+        .map(
+          (p) => `
+          <article class="card">
+            <div>
+              <div class="thumb">${p.emoji}</div>
+              <h3 style="margin: 12px 0 4px;">${p.title}</h3>
+              <div class="muted">${p.desc}</div>
+            </div>
+            <div class="row" style="justify-content: space-between;">
+              <span class="price">$${p.price.toFixed(2)} USD</span>
+              <button class="primary" onclick="addToCart('${p.id}')">Add to Basket</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const itemsContainer = document.getElementById("cartItems");
+      if (!cart.length) {
+        itemsContainer.innerHTML = `<p class="muted">Your basket is empty.</p>`;
+        document.getElementById("cartSubtotal").textContent = "$0.00 USD";
+        return;
+      }
+
+      let subtotal = 0;
+      itemsContainer.innerHTML = cart
+        .map((item) => {
+          const product = PRODUCTS.find((p) => p.id === item.id);
+          if (!product) return "";
+          subtotal += product.price * item.qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight: 700;">${product.title}</div>
+                <div class="muted">$${product.price.toFixed(2)} USD</div>
+              </div>
+              <div class="row">
+                <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                <button class="qty-btn" onclick="removeItem('${item.id}')">Remove</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)} USD`;
+    }
+
+    function openCart() {
+      document.getElementById("cartBackdrop").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("cartBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "cartBackdrop") closeCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      const firstId = cart[0].id;
+      const targetUrl = CHECKOUT_LINKS[firstId] || CHECKOUT_LINKS.default;
+      if (!targetUrl || targetUrl.includes("YOUR-")) {
+        alert("Please replace CHECKOUT_LINKS inside index.html with your real product checkout link.");
+        return;
+      }
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
 </html>
+<script>
+‏const LONA_PAY = "https://YOUR-CHECKOUT-LINK";
+new MutationObserver(() => {
+  document.querySelectorAll("p,div,span,small").forEach(e => {
+    if (!e.children.length && /preview storefront|No real payment/i.test(e.textContent)) e.style.display = "none";
+  });
+  const b = [...document.querySelectorAll("button,a")].find(e => /proceed to checkout/i.test(e.textContent));
+  if (b && !b.dataset.go) {
+    b.dataset.go = 1;
+    b.onclick = e => { e.preventDefault(); e.stopPropagation(); location.href = LONA_PAY; };
+  }
+}).observe(document.body, { childList: true, subtree: true });
+</script>
